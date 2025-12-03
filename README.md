@@ -94,8 +94,50 @@ In this lab, you will implement the core components of the UniShop Assistant.
 We will begin by integrating a Convolutional Neural Network (CNN). You may use a pre-trained ResNet or build a custom CNN trained on FashionMNIST.
 
 
+```mermaid
+title Classic CNN Architecture for FashionMNIST
 
-[Image of Convolutional Neural Network architecture]
+Input Preprocessing [icon: sliders]
+
+// Feature Extraction group
+Feature Extraction [icon: filter] {
+  Conv1 [icon: layers, label: "Conv Layer 1"]
+  Activation1 [icon: activity, label: "ReLU 1"]
+  Pool1 [icon: droplet, label: "Pooling 1"]
+  Conv2 [icon: layers, label: "Conv Layer 2"]
+  Activation2 [icon: activity, label: "ReLU 2"]
+  Pool2 [icon: droplet, label: "Pooling 2"]
+}
+
+// Classification group
+Classification [icon: list] {
+  Flatten [icon: align-justify]
+  FC1 [icon: cpu, label: "Fully Connected 1"]
+  Activation3 [icon: activity, label: "ReLU 3"]
+  FC2 [icon: cpu, label: "Fully Connected 2"]
+  Output [icon: bar-chart-2, label: "Softmax Output"]
+}
+
+Loss and Backpropagation [icon: repeat, label: "Loss & Backprop"]
+
+// Connections: left to right data flow
+Input Preprocessing > Conv1
+Conv1 > Activation1
+Activation1 > Pool1
+Pool1 > Conv2
+Conv2 > Activation2
+Activation2 > Pool2
+Pool2 > Flatten
+Flatten > FC1
+FC1 > Activation3
+Activation3 > FC2
+FC2 > Output
+Output > Loss and Backpropagation
+
+// Backpropagation feedback to trainable layers
+Loss and Backpropagation --> Conv1: backprop
+Loss and Backpropagation --> Conv2: backprop
+```
 
 
 **Key Steps:**
